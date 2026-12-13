@@ -104,16 +104,29 @@ function goToPost(post) {
   }
 }
 
+function resolveCoverPath(cover) {
+  if (!cover) return '';
+  if (/^(https?:)?\/\//i.test(cover) || cover.startsWith('/')) {
+    return cover;
+  }
+  const etcScript = document.querySelector('script[src*="etc.js"]');
+  const scriptSrc = etcScript ? (etcScript.getAttribute('src') || '') : '';
+  const isSubdir = scriptSrc.startsWith('../') || window.location.pathname.includes('/etc/');
+  const cleanCover = cover.replace(/^(\.\.\/)+/, '');
+  return isSubdir ? '../' + cleanCover : cleanCover;
+}
+
 function createFeaturedPostCard(post) {
   const wrapper = document.createElement('div');
   wrapper.className = 'blog-featured-card';
   wrapper.onclick = () => goToPost(post);
 
   const targetUrl = post.url || `/etc/${post.id}`;
+  const coverSrc = resolveCoverPath(post.cover);
 
   wrapper.innerHTML = `
     <div class="blog-featured-cover-wrap">
-      <img src="${post.cover}" alt="${post.title}" class="blog-featured-cover" loading="lazy">
+      <img src="${coverSrc}" alt="${post.title}" class="blog-featured-cover" loading="lazy">
       <span class="blog-badge">${post.categoryLabel}</span>
     </div>
     <div class="blog-featured-content">
@@ -138,10 +151,11 @@ function createPostCard(post) {
   card.onclick = () => goToPost(post);
 
   const targetUrl = post.url || `/etc/${post.id}`;
+  const coverSrc = resolveCoverPath(post.cover);
 
   card.innerHTML = `
     <div class="blog-card-cover-wrap">
-      <img src="${post.cover}" alt="${post.title}" class="blog-card-cover" loading="lazy">
+      <img src="${coverSrc}" alt="${post.title}" class="blog-card-cover" loading="lazy">
       <span class="blog-badge">${post.categoryLabel}</span>
     </div>
     <div class="blog-card-body">
