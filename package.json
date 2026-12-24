@@ -1,6 +1,7 @@
 {
   "scripts": {
-    "build": "node generate-sitemap.js"
+    "build": "node generate-sitemap.js",
+    "admin": "node scripts/admin-server.js"
   },
   "dependencies": {
     "sitemap": "^9.0.1"
