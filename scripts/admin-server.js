@@ -412,6 +412,10 @@ ${bannerBlock}
     </ul>
   </nav>
 
+  <script>
+    window.filterCategory = function (cat) { window.location.href = '/?cat=' + cat; };
+  </script>
+
   <!-- ═══════════════════════════════════════════
        MAIN CONTENT
   ════════════════════════════════════════════ -->
@@ -428,10 +432,10 @@ ${bannerBlock}
       </nav>
 
       <!-- Article Card -->
-      <article style="background: var(--white); padding: 2.5rem 2rem; border-radius: var(--radius-lg); border: 1px solid var(--border); box-shadow: var(--shadow-sm);">
+      <article style="background: var(--white); padding: 3rem 2.5rem; border-radius: var(--radius-lg); border: 1px solid var(--border); box-shadow: var(--shadow-sm);">
 
         <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1.2rem; flex-wrap: wrap;">
-          <span class="blog-badge" style="position: static; display: inline-block; background: var(--orange); color: white; padding: 0.3rem 0.85rem; border-radius: 20px; font-weight: 700; font-size: 0.9rem;">
+          <span class="blog-badge" style="position: static; display: inline-block;">
             ${escapeHtml(badgeText)}
           </span>
           <span style="font-size: 0.88rem; color: var(--text-muted); font-weight: 500;">📅 ${escapeHtml(date)}</span>
@@ -464,7 +468,7 @@ ${bannerBlock}
           <a href="${backHref}" style="display: inline-flex; align-items: center; gap: 0.5rem; background: var(--orange); color: var(--white); padding: 0.75rem 1.8rem; border-radius: 50px; font-weight: 700; text-decoration: none; transition: var(--transition);">
             ${backLabel}
           </a>
-          ${starsHtml ? `<span style="color: var(--text-muted); font-size: 0.95rem; font-weight: 600;">Avaliação: ${starsHtml}</span>` : ''}
+          ${starsHtml ? `<span style="color: var(--text-muted); font-size: 0.95rem; font-weight: 600;">Avaliação: ${starsHtml}</span>` : `<span style="color: var(--text-muted); font-size: 0.92rem; font-weight: 500;">Compartilhe essa notícia com seus amigos geeks! 🎮</span>`}
         </div>
 
       </article>
@@ -483,20 +487,30 @@ ${bannerBlock}
       <div class="footer-col">
         <h4>Categorias</h4>
         <ul>
-          <li><a href="/jogos-tabuleiro">Jogos de tabuleiro</a></li>
-          <li><a href="/resenhas/jogos">Jogos digitais</a></li>
-          <li><a href="/resenhas/quadrinhos">Quadrinhos</a></li>
-          <li><a href="/resenhas/livros">Livros</a></li>
-          <li><a href="/resenhas/filmes-series">Filmes/Séries</a></li>
+          <li><a href="#" onclick="filterCategory('tabuleiro');return false;">Jogos de tabuleiro</a></li>
+          <li><a href="#" onclick="filterCategory('digital');return false;">Jogos digitais</a></li>
+          <li><a href="#" onclick="filterCategory('quadrinhos');return false;">Quadrinhos</a></li>
+          <li><a href="#" onclick="filterCategory('livros');return false;">Livros</a></li>
+          <li><a href="#" onclick="filterCategory('filmes');return false;">Filmes</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Institucional</h4>
+        <h4>Aluguel</h4>
+        <ul>
+          <li><a href="#" onclick="filterCategory('tabuleiro');return false;">Como funciona</a></li>
+          <li><a href="#" onclick="filterCategory('tabuleiro');return false;">Jogos disponíveis</a></li>
+          <li><a href="#">Regras de aluguel</a></li>
+          <li><a href="#">Frete e entrega</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contato &amp; Blog</h4>
         <ul>
           <li><a href="/sobre">Sobre nós</a></li>
           <li><a href="/etc">Blog Etecétera</a></li>
-          <li><a href="/etc/noticias">Notícias</a></li>
-          <li><a href="/etc/lancamentos">Lançamentos</a></li>
+          <li><a href="#">WhatsApp</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">E-mail</a></li>
         </ul>
       </div>
     </div>

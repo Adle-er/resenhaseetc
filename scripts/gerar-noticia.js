@@ -351,83 +351,106 @@ async function main() {
     </ul>
   </nav>
 
+  <script>
+    window.filterCategory = function (cat) { window.location.href = '/?cat=' + cat; };
+  </script>
+
   <!-- ═══════════════════════════════════════════
        MAIN CONTENT
   ════════════════════════════════════════════ -->
-  <main class="main-content" style="max-width: 900px; margin: 0 auto; padding: 2.5rem 1rem 5rem;">
-    
-    <!-- Breadcrumbs -->
-    <nav aria-label="Breadcrumb" style="margin-bottom: 2rem;">
-      <ol style="display: flex; gap: 0.5rem; list-style: none; padding: 0; font-size: 0.9rem; color: var(--text-muted);">
-        <li><a href="/" style="color: var(--orange);">Início</a></li>
-        <li>/</li>
-        <li><a href="/etc" style="color: var(--orange);">Etecétera</a></li>
-        <li>/</li>
-        <li class="active" aria-current="page" style="color: var(--text); font-weight: 600;">${articleToProcess.title.substring(0, 30)}...</li>
-      </ol>
-    </nav>
+  <main class="main-content" id="main-content" aria-live="polite">
+    <div style="max-width: 860px; margin: 2.5rem auto; padding: 0 1.2rem;">
+      
+      <!-- Breadcrumb -->
+      <nav aria-label="breadcrumb" class="breadcrumb-container" style="margin-bottom: 2rem;">
+        <ul class="breadcrumb">
+          <li><a href="/" style="color: var(--orange); text-decoration: none; font-weight: 600;">Início</a></li>
+          <li><a href="/etc" style="color: var(--orange); text-decoration: none; font-weight: 600;">Etecétera</a></li>
+          <li class="active" aria-current="page" style="color: var(--text); font-weight: 600;">${articleToProcess.title}</li>
+        </ul>
+      </nav>
 
-    <!-- Article Header -->
-    <article class="blog-article-full">
-      <header class="blog-article-header" style="margin-bottom: 2rem;">
-        <span class="blog-badge" style="display: inline-block; background: var(--orange); color: var(--white); font-size: 0.85rem; font-weight: 700; padding: 0.3rem 0.8rem; border-radius: var(--radius-sm); margin-bottom: 1rem;">
-          ${categoryLabel}
-        </span>
-        <h1 style="font-size: 2.2rem; font-weight: 800; color: var(--text); line-height: 1.25; margin-bottom: 1rem;">
+      <!-- Article Header -->
+      <article style="background: var(--white); padding: 3rem 2.5rem; border-radius: var(--radius-lg); border: 1px solid var(--border); box-shadow: var(--shadow-sm);">
+        
+        <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1.2rem; flex-wrap: wrap;">
+          <span class="blog-badge" style="position: static; display: inline-block;">${categoryLabel}</span>
+          <span style="font-size: 0.88rem; color: var(--text-muted); font-weight: 500;">📅 ${formattedDate}</span>
+          <span style="font-size: 0.88rem; color: var(--text-muted); font-weight: 500;">⏱️ 4 min de leitura</span>
+        </div>
+
+        <h1 style="font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 900; color: var(--text); line-height: 1.2; margin-bottom: 1.2rem;">
           ${articleToProcess.title}
         </h1>
-        <div class="blog-article-meta" style="display: flex; gap: 1.5rem; font-size: 0.9rem; color: var(--text-secondary); border-bottom: 1px solid var(--border); padding-bottom: 1.2rem; margin-bottom: 2rem;">
-          <span>📅 ${formattedDate}</span>
-          <span>✍️ Por Resenhas & Etc</span>
-          <span>⏱️ 4 min de leitura</span>
+
+        <div style="font-size: 1rem; color: var(--text-secondary); margin-bottom: 2rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--border); font-weight: 500;">
+          Por <strong>Resenhas & Etc</strong>
         </div>
-      </header>
 
-      <!-- Cover Image -->
-      <div style="margin-bottom: 2.5rem; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);">
-        <img src="${articleToProcess.image}" alt="${articleToProcess.title}" style="width: 100%; max-height: 480px; object-fit: cover; display: block;">
-      </div>
+        <!-- Featured Image -->
+        <div style="margin-bottom: 2.5rem; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm);">
+          <img src="${articleToProcess.image}" alt="${articleToProcess.title}" style="width: 100%; max-height: 480px; object-fit: cover;">
+        </div>
 
-      <!-- Article Body -->
-      <div class="blog-article-body" style="font-size: 1.1rem; line-height: 1.8; color: var(--text);">
-        ${articleBodyHtml}
+        <!-- Article Content -->
+        <div class="article-body-content" style="font-size: 1.1rem; line-height: 1.8; color: var(--text);">
+          ${articleBodyHtml}
 
-        ${videoEmbedHtml}
-      </div>
+          ${videoEmbedHtml}
+        </div>
 
-      <!-- Back to Blog Button -->
-      <div style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
-        <a href="/etc" style="display: inline-flex; align-items: center; gap: 0.5rem; background: var(--grey-0); color: var(--text); padding: 0.75rem 1.5rem; border-radius: var(--radius-sm); font-weight: 700; text-decoration: none; border: 1px solid var(--border);">
-          ← Voltar para o Etecétera
-        </a>
-      </div>
-    </article>
+        <!-- Article Footer Navigation -->
+        <div style="margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+          <a href="/etc" style="display: inline-flex; align-items: center; gap: 0.5rem; background: var(--orange); color: var(--white); padding: 0.75rem 1.8rem; border-radius: 50px; font-weight: 700; text-decoration: none; transition: var(--transition);">
+            ← Voltar para o Etecétera
+          </a>
+          <span style="color: var(--text-muted); font-size: 0.92rem; font-weight: 500;">
+            Compartilhe essa notícia com seus amigos geeks! 🎮
+          </span>
+        </div>
+
+      </article>
+
+    </div>
   </main>
 
   <!-- ═══════════════════════════════════════════
        FOOTER
   ════════════════════════════════════════════ -->
-  <footer class="footer">
+  <footer role="contentinfo">
     <div class="footer-inner">
-      <div class="footer-col brand-col">
-        <div class="footer-logo">Resenhas & Etc</div>
-        <p class="footer-desc">Seu guia definitivo para resenhas de livros, jogos, quadrinhos e muito mais.</p>
+      <div class="footer-brand">
+        <div class="footer-logo">🎲 Resenhas & Etc</div>
+        <p>Seu portal de referência para jogos de tabuleiro, digitais, quadrinhos, livros e filmes. Resenhas honestas,
+          dicas e aluguel de jogos.</p>
       </div>
       <div class="footer-col">
-        <h4>Navegação</h4>
+        <h4>Categorias</h4>
         <ul>
-          <li><a href="/">Início</a></li>
-          <li><a href="/resenhas/livros">Livros</a></li>
-          <li><a href="/resenhas/jogos">Jogos</a></li>
-          <li><a href="/resenhas/quadrinhos">Quadrinhos</a></li>
-          <li><a href="/resenhas/filmes-series">Filmes/Séries</a></li>
+          <li><a href="#" onclick="filterCategory('tabuleiro');return false;">Jogos de tabuleiro</a></li>
+          <li><a href="#" onclick="filterCategory('digital');return false;">Jogos digitais</a></li>
+          <li><a href="#" onclick="filterCategory('quadrinhos');return false;">Quadrinhos</a></li>
+          <li><a href="#" onclick="filterCategory('livros');return false;">Livros</a></li>
+          <li><a href="#" onclick="filterCategory('filmes');return false;">Filmes</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Institucional</h4>
+        <h4>Aluguel</h4>
+        <ul>
+          <li><a href="#" onclick="filterCategory('tabuleiro');return false;">Como funciona</a></li>
+          <li><a href="#" onclick="filterCategory('tabuleiro');return false;">Jogos disponíveis</a></li>
+          <li><a href="#">Regras de aluguel</a></li>
+          <li><a href="#">Frete e entrega</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contato & Blog</h4>
         <ul>
           <li><a href="/sobre">Sobre nós</a></li>
           <li><a href="/etc">Blog Etecétera</a></li>
+          <li><a href="#">WhatsApp</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">E-mail</a></li>
         </ul>
       </div>
     </div>
