@@ -2,312 +2,275 @@
 <html lang="pt-BR">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Drop Duchy: A mistura perfeita de Tetris, Civilization e Slay the Spire</title>
-  <meta name="description"
-    content="O que esperar de um jogo que mistura Tetris, Civilization e Slay the Spire? Drop Duchy, entrega muito como roguelite de construção de deck e blocos.">
-  <link rel="stylesheet" href="../../css/style.css?v=2">
-  <link rel="icon" type="image/png" href="../../images/icone.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drop Duchy: A mistura perfeita de Tetris, Civilization e Slay the Spire</title>
+    <meta name="description"
+        content="O que esperar de um jogo que mistura Tetris, Civilization e Slay the Spire? Drop Duchy, entrega muito como roguelite de construção de deck e blocos.">
+    <link rel="stylesheet" href="../../css/style.css?v=2">
+    <link rel="icon" type="image/png" href="../../images/icone.png">
 </head>
 
 <body>
 
-  <!-- ═══════════════════════════════════════════
-       MAIN NAVIGATION (Cabeçalho Padrão)
+    <!-- ═══════════════════════════════════════════
+       HERO
   ════════════════════════════════════════════ -->
-  <nav class="main-nav" role="navigation" aria-label="Navegação Principal">
-    <ul class="nav-menu">
-      <li><a href="/">Início</a></li>
-      <li class="dropdown">
-        <a href="javascript:void(0)" class="no-pointer" style="color: var(--orange); font-weight: 700;">Resenhas ▾</a>
-        <ul class="dropdown-menu">
-          <li><a href="/resenhas/livros">Livros</a></li>
-          <li><a href="/resenhas/jogos">Jogos</a></li>
-          <li><a href="/resenhas/quadrinhos">Quadrinhos</a></li>
-          <li><a href="/resenhas/filmes-series">Filmes/Séries</a></li>
-        </ul>
-      </li>
-      <li class="dropdown">
-        <a href="/jogos-tabuleiro">Jogos de tabuleiro ▾</a>
-        <ul class="dropdown-menu">
-          <li><a href="/jogos-tabuleiro">Catálogo</a></li>
-          <li><a href="#">Como funciona</a></li>
-          <li><a href="#">Alugar agora</a></li>
-          <li><a href="#">Planos</a></li>
-        </ul>
-      </li>
-      <li><a href="/sobre">Sobre</a></li>
-      <li><a href="/etc">Etecétera</a></li>
-    </ul>
-  </nav>
+    <section class="banner-section"
+        style="position: relative; background: url('../../bg-banner.jpg') center/cover no-repeat; border-bottom: 1px solid var(--border); height: 380px; display: flex; align-items: center; justify-content: center; padding: 2rem;">
+        <a href="/">
+            <img src="../../logo-banner.png" alt="Logo Resenhas e Etc"
+                style="max-width: 100%; max-height: 100%; object-fit: contain;">
+        </a>
+    </section>
 
-  <!-- ═══════════════════════════════════════════
-       MAIN CONTENT
+    <!-- ═══════════════════════════════════════════
+       MAIN NAVIGATION
   ════════════════════════════════════════════ -->
-  <main class="main-content" id="main-content" aria-live="polite">
-    <div style="max-width: 860px; margin: 2.5rem auto; padding: 0 1.2rem;">
-
-      <!-- Breadcrumb -->
-      <nav aria-label="breadcrumb" class="breadcrumb-container" style="margin-bottom: 2rem;">
-        <ul class="breadcrumb" style="display: flex; gap: 0.5rem; list-style: none; padding: 0; flex-wrap: wrap;">
-          <li><a href="/" style="color: var(--orange); text-decoration: none; font-weight: 600;">Início</a></li>
-          <li style="color: var(--text-muted);">/</li>
-          <li><a href="/resenhas/jogos" style="color: var(--orange); text-decoration: none; font-weight: 600;">Jogos
-              Digitais</a></li>
-          <li style="color: var(--text-muted);">/</li>
-          <li class="active" aria-current="page" style="color: var(--text); font-weight: 600;">Drop Duchy</li>
-        </ul>
-      </nav>
-
-      <!-- Article Header -->
-      <article
-        style="background: var(--white); padding: 3rem 2.5rem; border-radius: var(--radius-lg); border: 1px solid var(--border); box-shadow: var(--shadow-sm);">
-
-        <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1.2rem; flex-wrap: wrap;">
-          <span class="blog-badge"
-            style="position: static; display: inline-block; background: var(--orange); color: white; padding: 0.3rem 0.8rem; border-radius: 20px; font-weight: 700; font-size: 0.9rem;">🎮
-            Resenha</span>
-          <span style="font-size: 0.88rem; color: var(--text-muted); font-weight: 500;">📅 29 de Setembro, 2026</span>
-          <span style="font-size: 0.88rem; color: var(--text-muted); font-weight: 500;">⏱️ 5 min de leitura</span>
-        </div>
-
-        <h1
-          style="font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 900; color: var(--text); line-height: 1.2; margin-bottom: 1.2rem;">
-          Drop Duchy: Quando Tetris encontra Civilization e Slay the Spire
-        </h1>
-
-        <div
-          style="font-size: 1rem; color: var(--text-secondary); margin-bottom: 2rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--border); font-weight: 500;">
-          Por <strong>Resenhas & Etc</strong>
-        </div>
-
-        <!-- Featured Image -->
-        <div
-          style="margin-bottom: 2.5rem; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm);">
-          <img src="../../images/drop-duchy.jpg" alt="Capa do jogo Drop Duchy"
-            style="width: 100%; max-height: 480px; object-fit: cover; background-color: #2c3e50;">
-        </div>
-
-        <!-- Article Content -->
-        <div class="article-body-content" style="font-size: 1.1rem; line-height: 1.8; color: var(--text);">
-
-          <p
-            style="font-size: 1.3rem; font-weight: 600; color: var(--orange); margin-bottom: 1.5rem; line-height: 1.5;">
-            O que esperar de um jogo que mistura <em>Slay the Spire</em>, <em>Civilization</em> e... <em>Tetris</em>?
-            Acredito que essa seja a melhor maneira de definir Drop Duchy.
-          </p>
-
-          <p>
-            Antes de conhecer, essa mistura de gêneros pode parecer uma loucura completa (e é rs). Mas na prática,
-            <strong>Drop Duchy</strong> é um jogo excelente e viciante onde o objetivo primário é encaixar blocos e
-            somar pontos da forma padrão como fazemos em <strong>Tetris</strong>, mas com uma camada tática que muda
-            completamente as regras do jogo.
-          </p>
-
-          <h2 style="font-size: 1.6rem; font-weight: 800; color: var(--text); margin: 2rem 0 1rem;">O terreno importa: O
-            toque de Civilization</h2>
-
-          <p>
-            Diferente dos blocos vazios e coloridos dos arcades dos anos 80, aqui as peças que caem do céu são contadas
-            e não somem ao fechar a fileira; além disso, trazem diferentes tipos de terreno, cada um disponibilizando
-            recursos variados entre pedra, comida e madeira. E é aqui que entra o espírito de coleta do
-            <strong>Civilization</strong>: cada tipo de terreno posicionado no seu tabuleiro concede uma bonificação
-            específica para <strong>evoluir o seu exército</strong>.
-          </p>
-          <br>
-          <p>
-            Montar florestas, erguer fortalezas e planejar campos de forma inteligente é o que vai determinar a força
-            das suas tropas, além de garantir a coleta de recursos essenciais para melhorar o seu deck quando a fase de
-            organização acabar.
-          </p>
-
-          <div class="review-img-wrap">
-            <img src="../../images/arvore-habilidade-drop-duchy.jpg"
-              alt="Árvore de habilidades Drop Duchy" class="gallery-thumb">
-            <div class="review-img-caption">Parte da árvore de habilidades presente no jogo.</div>
-          </div>
-
-          <h2 style="font-size: 1.6rem; font-weight: 800; color: var(--text); margin: 2rem 0 1rem;">Cartas por facções:
-            A árvore de tecnologia</h2>
-
-          <p>
-            A profundidade estratégica se expande com a árvore de tecnologia, que permite liberar cartas exclusivas
-            atreladas a <strong>5 facções jogáveis</strong>. Cada escolha muda drasticamente a dinâmica de recursos do
-            seu baralho:
-          </p>
-
-          <ul style="margin: 1.5rem 0; padding-left: 1.5rem; display: flex; flex-direction: column; gap: 0.8rem;">
-            <li><strong>O ducado:</strong> Cartas básicas com forte foco em agricultura, florestas e planícies.</li>
-            <li><strong>A república:</strong> Cartas baseadas no terreno exclusivo de "vizinhança" e no meticuloso
-              gerenciamento de cidadãos.</li>
-            <li><strong>A ordem:</strong> Cartas voltadas para mecânicas religiosas e o poderoso acúmulo de fé.</li>
-            <li><strong>A tribo:</strong> Foca em cartas de círculos de pedra e megálitos para expansão territorial.
+    <nav class="main-nav" role="navigation" aria-label="Navegação Principal">
+        <ul class="nav-menu">
+            <li><a href="/">Início</a></li>
+            <li class="dropdown">
+                <a href="javascript:void(0)" class="no-pointer">Resenhas ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="/resenhas/livros">Livros</a></li>
+                    <li><a href="/resenhas/jogos">Jogos</a></li>
+                    <li><a href="/resenhas/quadrinhos">Quadrinhos</a></li>
+                    <li><a href="/resenhas/filmes-series">Filmes/Séries</a></li>
+                </ul>
             </li>
-            <li><strong>O norte:</strong> Com um estilo viking, utiliza mecânicas de risco e o perigoso recurso de
-              fúria.</li>
-          </ul>
+            <li class="dropdown">
+                <a href="/jogos-tabuleiro">Jogos de tabuleiro ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="/jogos-tabuleiro">Catálogo</a></li>
+                    <li><a href="javascript:void(0)" onclick="alert('Página em construção!')">Como funciona</a></li>
+                    <li><a href="javascript:void(0)" onclick="alert('Página em construção!')">Alugar agora</a></li>
+                    <li><a href="javascript:void(0)" onclick="alert('Página em construção!')">Planos</a></li>
+                </ul>
+            </li>
+            <li><a href="/sobre">Sobre</a></li>
+            <li><a href="/etc">Etecétera</a></li>
+        </ul>
+    </nav>
 
-          <div class="review-img-row">
-            <div class="review-img-wrap">
-              <img src="../../images/tipo-carta-drop-duchy-01.jpg"
-                alt="Tipos de cartas Drop Duchy 01" class="gallery-thumb">
-              <div class="review-img-caption">Cartas de Facção no jogo.</div>
+    <script>
+        window.filterCategory = function (cat) { window.location.href = '/index.html?cat=' + cat; };
+    </script>
+
+    <!-- ═══════════════════════════════════════════
+       DETAIL CONTAINER
+  ════════════════════════════════════════════ -->
+    <main class="detail-container" id="detail-container">
+
+        <nav aria-label="breadcrumb" class="breadcrumb-container">
+            <ul class="breadcrumb">
+                <li><a href="/">Início</a></li>
+                <li><a href="/resenhas/jogos" id="breadcrumb-category">Jogos Digitais</a></li>
+                <li class="active" aria-current="page" id="breadcrumb-title">Drop Duchy</li>
+            </ul>
+        </nav>
+
+        <div class="detail-grid">
+
+            <!-- ── LEFT: Cover + Quick Info ── -->
+            <div class="detail-cover-wrap">
+                <img id="detail-cover" src="../../images/drop-duchy.jpg" alt="Drop Duchy" class="detail-cover"
+                    loading="eager">
+                <div class="detail-quick-info" role="list" aria-label="Informações rápidas">
+                    <div class="quick-info-item" role="listitem">
+                        <span class="quick-info-label">🏷️ Gênero</span>
+                        <span class="quick-info-value" id="qi-genre">Roguelite / Estratégia</span>
+                    </div>
+                    <div class="quick-info-item" role="listitem">
+                        <span class="quick-info-label">🔞 Idade</span>
+                        <span class="quick-info-value" id="qi-age">+14 anos</span>
+                    </div>
+                </div>
             </div>
 
-            <div class="review-img-wrap">
-              <img src="../../images/tipo-carta-drop-duchy-02.jpg"
-                alt="Tipos de cartas Drop Duchy 02" class="gallery-thumb">
-              <div class="review-img-caption">Cartas de Facção no jogo.</div>
-            </div>
-          </div>
+            <!-- ── RIGHT: Info + Synopsis ── -->
+            <div class="detail-info">
 
-          <h2 style="font-size: 1.6rem; font-weight: 800; color: var(--text); margin: 2rem 0 1rem;">A preparação e o
-            legado de Slay the Spire</h2>
+                <!-- Header -->
+                <div class="detail-header">
+                    <div class="detail-badges">
+                        <span class="detail-badge" id="detail-cat-badge">🎮 Jogos digitais</span>
+                    </div>
+                    <h1 class="detail-title" id="detail-title">Drop Duchy: Quando Tetris encontra Civilization e Slay the Spire</h1>
+                    <div class="detail-rating" aria-label="Avaliação">
+                        <div class="stars" id="detail-stars" aria-hidden="true">★★★★☆</div>
+                        <span class="rating-text" id="detail-rating-text">4.0 / 5.0</span>
+                    </div>
+                    <p class="detail-desc" id="detail-desc">O que esperar de um jogo que mistura <em>Slay the Spire</em>,
+                        <em>Civilization</em> e... <em>Tetris</em>? Acredito que essa seja a melhor maneira de definir
+                        Drop Duchy.</p>
+                </div>
 
-          <p>
-            Assim como <strong>Slay the Spire</strong>, Drop Duchy é aquele tipo de roguelite que te ensina (por bem ou
-            por mal) a aprender com cada tentativa. A principal inspiração fica clara na estrutura das runs, onde
-            conforme você avança e vence os confrontos, o jogo vai liberando cartas inéditas e novas opções na árvore de
-            tecnologia.
-          </p>
-          <br>
-          <p>
-            O mais legal é que essas cartas vinculadas a facções específicas despertam uma curiosidade enorme, nos
-            incentivando a iniciar uma nova run só para testar um povo diferente. Essa troca muda completamente a
-            dinâmica da partida (sim, em um jogo de Tetris!) e entrega uma experiência totalmente nova e viciante a cada
-            tentativa.
-          </p>
+                <!-- ── ABOUT GAME SECTION ── -->
+                <section class="detail-block synopsis-section" aria-label="Sobre o jogo">
+                    <h2>Antes de conhecer</h2>
+                    <div id="detail-synopsis" class="detail-synopsis">
+                        <p>Antes de conhecer, essa mistura de gêneros pode parecer uma loucura completa (e é rs). Mas na
+                            prática, <strong>Drop Duchy</strong> é um jogo excelente e viciante onde o objetivo primário
+                            é encaixar blocos e somar pontos da forma padrão como fazemos em <strong>Tetris</strong>, mas
+                            com uma camada tática que muda completamente as regras do jogo.</p>
 
-          <h2 style="font-size: 1.6rem; font-weight: 800; color: var(--text); margin: 2rem 0 1rem;">Veredito: Vale a
-            pena jogar?</h2>
+                        <h2>O terreno importa: O toque de Civilization</h2>
 
-          <p>
-            Se você gosta de jogos casuais mas que testam sua capacidade de adaptação, <strong>Drop Duchy</strong> é uma
-            ótima pedida. A transição entre o raciocínio espacial acelerado na hora de derrubar as peças e o
-            planejamento calculista do deck cria um ciclo de gameplay em que você sempre diz: <em>"só mais uma
-              partida"</em>.
-          </p>
-          <br>
-          <p>
-            A desenvolvedora conseguiu fundir três mecânicas consagradas em algo que parece totalmente fresco. Prepare
-            seu tabuleiro, gerencie suas terras e monte seu melhor baralho. O seu ducado depende de você.
-          </p>
+                        <p>Diferente dos blocos vazios e coloridos dos arcades dos anos 80, aqui as peças que caem do
+                            céu são contadas e não somem ao fechar a fileira; além disso, trazem diferentes tipos de
+                            terreno, cada um disponibilizando recursos variados entre pedra, comida e madeira. E é aqui
+                            que entra o espírito de coleta do <strong>Civilization</strong>: cada tipo de terreno
+                            posicionado no seu tabuleiro concede uma bonificação específica para <strong>evoluir o seu
+                                exército</strong>.</p>
 
-        </div>
+                        <p>Montar florestas, erguer fortalezas e planejar campos de forma inteligente é o que vai
+                            determinar a força das suas tropas, além de garantir a coleta de recursos essenciais para
+                            melhorar o seu deck quando a fase de organização acabar.</p>
 
-      </article>
+                        <div class="review-img-wrap">
+                            <img src="../../images/arvore-habilidade-drop-duchy.jpg"
+                                alt="Árvore de habilidades Drop Duchy" class="gallery-thumb">
+                            <div class="review-img-caption">Parte da árvore de habilidades presente no jogo.</div>
+                        </div>
 
-    </div>
-  </main>
+                        <h2>Cartas por facções: A árvore de tecnologia</h2>
 
-  <style>
-    /* Side-by-Side Images Row (Exclusivo Drop Duchy) */
-    .review-img-row {
-      display: flex;
-      gap: 1.25rem;
-      margin: 2rem 0;
-    }
-    .review-img-row .review-img-wrap {
-      flex: 1;
-      margin: 0;
-    }
-    @media (max-width: 640px) {
-      .review-img-row {
-        flex-direction: column;
-      }
-    }
+                        <p>A profundidade estratégica se expande com a árvore de tecnologia, que permite liberar cartas
+                            exclusivas atreladas a <strong>5 facções jogáveis</strong>. Cada escolha muda drasticamente
+                            a dinâmica de recursos do seu baralho:</p>
 
-    /* Lightbox Overlay em Destaque (Translúcido com Leve tom Laranja e site visível ao fundo) */
-    .lightbox-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      background: rgba(255, 107, 0, 0.08);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      z-index: 99999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
-      padding: 1.5rem;
-    }
+                        <ul>
+                            <li><strong>O ducado:</strong> Cartas básicas com forte foco em agricultura, florestas e
+                                planícies.</li>
+                            <li><strong>A república:</strong> Cartas baseadas no terreno exclusivo de "vizinhança" e no
+                                meticuloso gerenciamento de cidadãos.</li>
+                            <li><strong>A ordem:</strong> Cartas voltadas para mecânicas religiosas e o poderoso acúmulo
+                                de fé.</li>
+                            <li><strong>A tribo:</strong> Foca em cartas de círculos de pedra e megálitos para expansão
+                                territorial.</li>
+                            <li><strong>O norte:</strong> Com um estilo viking, utiliza mecânicas de risco e o perigoso
+                                recurso de fúria.</li>
+                        </ul>
 
-    .lightbox-overlay.active {
-      opacity: 1;
-      pointer-events: auto;
-    }
+                        <div class="review-img-row">
+                            <div class="review-img-wrap">
+                                <img src="../../images/tipo-carta-drop-duchy-01.jpg"
+                                    alt="Tipos de cartas Drop Duchy 01" class="gallery-thumb">
+                                <div class="review-img-caption">Cartas de Facção no jogo.</div>
+                            </div>
 
-    .lightbox-overlay img {
-      max-width: 90vw;
-      max-height: 85vh;
-      object-fit: contain;
-      border-radius: var(--radius-lg, 12px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), 0 0 40px rgba(255, 107, 0, 0.25);
-      border: 3px solid rgba(255, 255, 255, 0.95);
-      transform: scale(0.92);
-      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      cursor: zoom-out;
-    }
+                            <div class="review-img-wrap">
+                                <img src="../../images/tipo-carta-drop-duchy-02.jpg"
+                                    alt="Tipos de cartas Drop Duchy 02" class="gallery-thumb">
+                                <div class="review-img-caption">Cartas de Facção no jogo.</div>
+                            </div>
+                        </div>
 
-    .lightbox-overlay.active img {
-      transform: scale(1.04);
-    }
+                        <h2>A preparação e o legado de Slay the Spire</h2>
 
-    .article-body-content img,
-    .gallery-thumb {
-      cursor: zoom-in;
-      transition: transform 0.25s ease;
-    }
+                        <p>Assim como <strong>Slay the Spire</strong>, Drop Duchy é aquele tipo de roguelite que te
+                            ensina (por bem ou por mal) a aprender com cada tentativa. A principal inspiração fica clara
+                            na estrutura das runs, onde conforme você avança e vence os confrontos, o jogo vai liberando
+                            cartas inéditas e novas opções na árvore de tecnologia.</p>
 
-    .article-body-content img:hover,
-    .gallery-thumb:hover {
-      transform: scale(1.02);
-    }
-  </style>
+                        <p>O mais legal é que essas cartas vinculadas a facções específicas despertam uma curiosidade
+                            enorme, nos incentivando a iniciar uma nova run só para testar um povo diferente. Essa troca
+                            muda completamente a dinâmica da partida (sim, em um jogo de Tetris!) e entrega uma
+                            experiência totalmente nova e viciante a cada tentativa.</p>
 
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // Lightbox Overlay especifico de Drop Duchy
-      const overlay = document.createElement('div');
-      overlay.className = 'lightbox-overlay';
-      overlay.setAttribute('aria-hidden', 'true');
-      overlay.innerHTML = '<img src="" alt="Imagem em destaque">';
-      document.body.appendChild(overlay);
+                        <h2>Veredito: Vale a pena jogar?</h2>
 
-      const lightboxImg = overlay.querySelector('img');
-      const targetImages = document.querySelectorAll('.article-body-content img, .gallery-thumb, article img');
+                        <p>Se você gosta de jogos casuais mas que testam sua capacidade de adaptação, <strong>Drop
+                                Duchy</strong> é uma ótima pedida. A transição entre o raciocínio espacial acelerado na
+                            hora de derrubar as peças e o planejamento calculista do deck cria um ciclo de gameplay em
+                            que você sempre diz: <em>"só mais uma partida"</em>.</p>
 
-      targetImages.forEach(img => {
-        img.addEventListener('click', (e) => {
-          e.stopPropagation();
-          lightboxImg.src = img.currentSrc || img.src;
-          lightboxImg.alt = img.alt || 'Imagem da resenha';
-          overlay.classList.add('active');
-          overlay.setAttribute('aria-hidden', 'false');
-        });
-      });
+                        <p>A desenvolvedora conseguiu fundir três mecânicas consagradas em algo que parece totalmente
+                            fresco. Prepare seu tabuleiro, gerencie suas terras e monte seu melhor baralho. O seu ducado
+                            depende de você.</p>
 
-      overlay.addEventListener('click', () => {
-        overlay.classList.remove('active');
-        overlay.setAttribute('aria-hidden', 'true');
-      });
+                    </div>
+                </section>
 
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && overlay.classList.contains('active')) {
-          overlay.classList.remove('active');
-          overlay.setAttribute('aria-hidden', 'true');
+                <!-- ── ACTIONS (COMPRAR) ── -->
+                <section class="actions-section"
+                    style="margin-top: 2rem; display: flex; justify-content: flex-end; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                    <a href="#" class="btn-primary" id="btn-buy"
+                        style="background: var(--orange); color: var(--white); font-size: 1rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: .25rem .7rem; border-radius: 50px; line-height: normal;">Ver
+                        onde comprar</a>
+                </section>
+
+            </div><!-- /detail-info -->
+        </div><!-- /detail-grid -->
+    </main>
+
+    <style>
+        /* Side-by-Side Images Row */
+        .review-img-row {
+            display: flex;
+            gap: 1.25rem;
+            margin: 2rem 0;
         }
-      });
-    });
-  </script>
+        .review-img-row .review-img-wrap {
+            flex: 1;
+            margin: 0;
+        }
+        @media (max-width: 640px) {
+            .review-img-row {
+                flex-direction: column;
+            }
+        }
 
-  <script src="../../js/nav.js?v=2"></script>
+        /* Lightbox suave alaranjado (sobrescreve o overlay padrão do game.js) */
+        .lightbox-overlay {
+            background: rgba(255, 107, 0, 0.08);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+        .lightbox-overlay .lightbox-img {
+            border-radius: var(--radius-lg, 12px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), 0 0 40px rgba(255, 107, 0, 0.25);
+            border: 3px solid rgba(255, 255, 255, 0.95);
+        }
+        .gallery-thumb {
+            cursor: zoom-in;
+        }
+    </style>
+
+    <!-- FOOTER -->
+    <footer role="contentinfo">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <div class="footer-logo">🎲 Resenhas &amp; Etc</div>
+                <p>Seu portal de referência para jogos de tabuleiro, digitais, quadrinhos, livros e filmes.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navegação</h4>
+                <ul>
+                    <li><a href="/">Voltar a página inicial</a></li>
+                    <li><a href="/#tabuleiro">Jogos de tabuleiro</a></li>
+                    <li><a href="/#digital">Jogos digitais</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contato</h4>
+                <ul>
+                    <li><a href="/sobre">Sobre nós</a></li>
+                    <li><a href="#">WhatsApp</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">E-mail</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 Resenhas &amp; Etc. Todos os direitos reservados.</span>
+        </div>
+    </footer>
+
+    <script src="../../js/data.js?v=2"></script>
+    <script src="../../js/game.js?v=2"></script>
+    <script src="../../js/nav.js?v=2"></script>
 </body>
 
 </html>

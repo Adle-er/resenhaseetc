@@ -274,7 +274,261 @@ function buildStarsString(rating) {
   return '★'.repeat(Math.min(5, Math.max(0, full))) + '☆'.repeat(Math.max(0, 5 - full));
 }
 
+function buildDigitalReviewHtml(payload) {
+  const {
+    id,
+    title,
+    h1Title,
+    metaDescription,
+    tagline,
+    cover,
+    rating,
+    ageRating,
+    affiliateLink,
+    bodyHtml,
+  } = payload;
+
+  const loc = getTargetLocation('review', 'digital', id);
+  const prefix = getRelPrefix(loc.depth);
+  const displayH1 = h1Title || title;
+  const seoDesc = metaDescription || tagline || displayH1;
+  const coverSrc = resolveCoverForHtml(cover, prefix);
+  const safeBody = normalizeBodyForStorage(bodyHtml, prefix);
+  const ratingNum = Number(rating) || 4.0;
+  const stars = buildStarsString(ratingNum);
+  const buyHref = affiliateLink && affiliateLink !== '#' ? escapeHtml(affiliateLink) : '#';
+
+  const quickInfoItems = [];
+  if (payload.releaseDate) {
+    quickInfoItems.push(`
+                    <div class="quick-info-item" role="listitem">
+                        <span class="quick-info-label">📆 Lançamento</span>
+                        <span class="quick-info-value" id="qi-release">${escapeHtml(payload.releaseDate)}</span>
+                    </div>`);
+  }
+  if (payload.platforms) {
+    quickInfoItems.push(`
+                    <div class="quick-info-item" role="listitem">
+                        <span class="quick-info-label">🕹️ Plataformas</span>
+                        <span class="quick-info-value" id="qi-platforms">${escapeHtml(payload.platforms)}</span>
+                    </div>`);
+  }
+  if (ageRating) {
+    quickInfoItems.push(`
+                    <div class="quick-info-item" role="listitem">
+                        <span class="quick-info-label">🔞 Idade</span>
+                        <span class="quick-info-value" id="qi-age">${escapeHtml(ageRating)}</span>
+                    </div>`);
+  }
+
+  return `<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${escapeHtml(displayH1)} — Resenhas &amp; Etc</title>
+    <meta name="description" content="${escapeHtml(seoDesc)}">
+    <link rel="stylesheet" href="${prefix}css/style.css?v=2">
+    <link rel="icon" type="image/png" href="${prefix}images/icone.png">
+</head>
+
+<body>
+
+    <!-- ═══════════════════════════════════════════
+       HERO
+  ════════════════════════════════════════════ -->
+    <section class="banner-section"
+        style="position: relative; background: url('${prefix}bg-banner.jpg') center/cover no-repeat; border-bottom: 1px solid var(--border); height: 380px; display: flex; align-items: center; justify-content: center; padding: 2rem;">
+        <a href="/">
+            <img src="${prefix}logo-banner.png" alt="Logo Resenhas e Etc"
+                style="max-width: 100%; max-height: 100%; object-fit: contain;">
+        </a>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+       MAIN NAVIGATION
+  ════════════════════════════════════════════ -->
+    <nav class="main-nav" role="navigation" aria-label="Navegação Principal">
+        <ul class="nav-menu">
+            <li><a href="/">Início</a></li>
+            <li class="dropdown">
+                <a href="javascript:void(0)" class="no-pointer">Resenhas ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="/resenhas/livros">Livros</a></li>
+                    <li><a href="/resenhas/jogos">Jogos</a></li>
+                    <li><a href="/resenhas/quadrinhos">Quadrinhos</a></li>
+                    <li><a href="/resenhas/filmes-series">Filmes/Séries</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="/jogos-tabuleiro">Jogos de tabuleiro ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="/jogos-tabuleiro">Catálogo</a></li>
+                    <li><a href="javascript:void(0)" onclick="alert('Página em construção!')">Como funciona</a></li>
+                    <li><a href="javascript:void(0)" onclick="alert('Página em construção!')">Alugar agora</a></li>
+                    <li><a href="javascript:void(0)" onclick="alert('Página em construção!')">Planos</a></li>
+                </ul>
+            </li>
+            <li><a href="/sobre">Sobre</a></li>
+            <li><a href="/etc">Etecétera</a></li>
+        </ul>
+    </nav>
+
+    <script>
+        window.filterCategory = function (cat) { window.location.href = '/index.html?cat=' + cat; };
+    </script>
+
+    <!-- ═══════════════════════════════════════════
+       DETAIL CONTAINER
+  ════════════════════════════════════════════ -->
+    <main class="detail-container" id="detail-container">
+
+        <nav aria-label="breadcrumb" class="breadcrumb-container">
+            <ul class="breadcrumb">
+                <li><a href="/">Início</a></li>
+                <li><a href="/resenhas/jogos" id="breadcrumb-category">Jogos Digitais</a></li>
+                <li class="active" aria-current="page" id="breadcrumb-title">${escapeHtml(title)}</li>
+            </ul>
+        </nav>
+
+        <div class="detail-grid">
+
+            <!-- ── LEFT: Cover + Quick Info ── -->
+            <div class="detail-cover-wrap">
+                <img id="detail-cover" src="${escapeHtml(coverSrc)}" alt="${escapeHtml(title)}" class="detail-cover"
+                    loading="eager">
+                ${quickInfoItems.length > 0 ? `<div class="detail-quick-info" role="list" aria-label="Informações rápidas">${quickInfoItems.join('')}
+                </div>` : ''}
+            </div>
+
+            <!-- ── RIGHT: Info + Synopsis ── -->
+            <div class="detail-info">
+
+                <!-- Header -->
+                <div class="detail-header">
+                    <div class="detail-badges">
+                        <span class="detail-badge" id="detail-cat-badge">🎮 Jogos digitais</span>
+                    </div>
+                    <h1 class="detail-title" id="detail-title">${escapeHtml(displayH1)}</h1>
+                    <div class="detail-rating" aria-label="Avaliação">
+                        <div class="stars" id="detail-stars" aria-hidden="true">${stars}</div>
+                        <span class="rating-text" id="detail-rating-text">${ratingNum.toFixed(1)} / 5.0</span>
+                    </div>
+                    ${tagline ? `<p class="detail-desc" id="detail-desc">${escapeHtml(tagline)}</p>` : ''}
+                </div>
+
+                <!-- ── ABOUT GAME SECTION ── -->
+                <section class="detail-block synopsis-section" aria-label="Sobre o jogo">
+                    <div id="detail-synopsis" class="detail-synopsis">
+                        ${safeBody}
+                    </div>
+                </section>
+
+                <!-- ── ACTIONS (COMPRAR) ── -->
+                <section class="actions-section"
+                    style="margin-top: 2rem; display: flex; justify-content: flex-end; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                    <a href="${buyHref}" class="btn-primary" id="btn-buy"
+                        style="background: var(--orange); color: var(--white); font-size: 1rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: .25rem .7rem; border-radius: 50px; line-height: normal;">Ver
+                        onde comprar</a>
+                </section>
+
+            </div><!-- /detail-info -->
+        </div><!-- /detail-grid -->
+    </main>
+
+    <style>
+        .review-img-row {
+            display: flex;
+            gap: 1.25rem;
+            margin: 2rem 0;
+        }
+        .review-img-row .review-img-wrap {
+            flex: 1;
+            margin: 0;
+        }
+        @media (max-width: 640px) {
+            .review-img-row {
+                flex-direction: column;
+            }
+        }
+        .video-embed-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            margin: 2rem 0;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            background: #000;
+        }
+        .video-embed-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        .lightbox-overlay {
+            background: rgba(255, 107, 0, 0.08);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+        .lightbox-overlay .lightbox-img {
+            border-radius: var(--radius-lg, 12px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), 0 0 40px rgba(255, 107, 0, 0.25);
+            border: 3px solid rgba(255, 255, 255, 0.95);
+        }
+        .gallery-thumb {
+            cursor: zoom-in;
+        }
+    </style>
+
+    <!-- FOOTER -->
+    <footer role="contentinfo">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <div class="footer-logo">🎲 Resenhas &amp; Etc</div>
+                <p>Seu portal de referência para jogos de tabuleiro, digitais, quadrinhos, livros e filmes.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navegação</h4>
+                <ul>
+                    <li><a href="/">Voltar a página inicial</a></li>
+                    <li><a href="/#tabuleiro">Jogos de tabuleiro</a></li>
+                    <li><a href="/#digital">Jogos digitais</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contato</h4>
+                <ul>
+                    <li><a href="/sobre">Sobre nós</a></li>
+                    <li><a href="#">WhatsApp</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">E-mail</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 Resenhas &amp; Etc. Todos os direitos reservados.</span>
+        </div>
+    </footer>
+
+    <script src="${prefix}js/data.js?v=2"></script>
+    <script src="${prefix}js/game.js?v=2"></script>
+    <script src="${prefix}js/nav.js?v=2"></script>
+</body>
+
+</html>
+`;
+}
+
 function buildArticleHtml(payload) {
+  if (payload.kind === 'review' && payload.category === 'digital') {
+    return buildDigitalReviewHtml(payload);
+  }
   const {
     kind,
     category,
@@ -829,7 +1083,7 @@ async function handleApi(req, res, urlObj) {
         author: parsed.author || extracted.author,
         showBanner: parsed.showBanner,
         bodyHtml: parsed.bodyHtml || extracted.bodyHtml,
-        legacyTemplate: parsed.legacyTemplate,
+        legacyTemplate: item.category === 'digital' ? false : parsed.legacyTemplate,
       };
     }
 
