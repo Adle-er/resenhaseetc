@@ -100,14 +100,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const mainBadge = main.categoryLabel || getCatLabel(main.category);
-        const mainMetaRating = main.rating ? `⭐ ${main.rating}` : (main.readTime || 'Última Postagem');
 
         mainCard.innerHTML = `
       <img src="${main.cover}" alt="${main.title}" class="featured-thumb" loading="lazy">
       <div class="featured-info">
         <div class="featured-meta">
           <span class="featured-badge">${mainBadge}</span>
-          <span>${mainMetaRating}</span>
           ${main.isRentable ? '<span>Disponível para aluguel</span>' : ''}
         </div>
         <h2 class="featured-title">${main.title}</h2>
